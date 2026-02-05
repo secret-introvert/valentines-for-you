@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shy ✨</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at bottom,#0b132b,#000);
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.page{
+  display:none;
+  background:rgba(0,0,0,0.55);
+  padding:30px;
+  border-radius:20px;
+  width:85%;
+  max-width:400px;
+  animation:fade 1s ease;
+}
+
+.page.active{display:block;}
+
+button{
+  padding:12px 24px;
+  margin:10px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes{background:#ff5fa2;color:white;}
+.no{background:#555;color:white;position:relative;}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  50%{transform:translateX(5px);}
+  75%{transform:translateX(-5px);}
+  100%{transform:translateX(0);}
+}
+
+.star{
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.3;}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>Be my Valentine? 💘</h1>
+  <button class="yes" onclick="nextPage()">Yes 💕</button>
+  <button class="no" onmouseover="moveNo(this)">No 😅</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>Sure ka ba diyan? 😏</h1>
+  <button class="yes" id="yesGrow" onclick="nextPage()">Yes 😳</button>
+  <button class="no" onclick="growYes()">No 🙈</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h1>Try mo ulit mag-No 😌</h1>
+  <button class="yes" onclick="nextPage()">Yes ✨</button>
+  <button class="no" onclick="hideNo(this)">No 🤔</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h1>Medyo exciting na ah 😳</h1>
+  <button class="yes" onclick="nextPage()" style="animation:shake 0.5s infinite;">Yes 💓</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <h1>Last chance 😌</h1>
+  <button class="yes" onclick="nextPage()">Yes 💖</button>
+  <button class="no" onclick="changeNo(this)">No 😐</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+  <h1 id="count">3...</h1>
+  <button class="yes" onclick="nextPage()">Wait 👀</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page">
+  <h1>Hi Shy 🌌</h1>
+  <p>
+    Under this quiet night sky,<br><br>
+    I just want you to know…<br>
+    I like you.<br><br>
+    No pressure.<br>
+    Just honesty ✨
+  </p>
+</div>
+
+<script>
+let current=0;
+const pages=document.querySelectorAll(".page");
+
+function nextPage(){
+  pages[current].classList.remove("active");
+  current++;
+  if(current<pages.length){
+    pages[current].classList.add("active");
+  }
+}
+
+// Page 1: umiilag NO
+function moveNo(btn){
+  btn.style.left=Math.random()*100-50+"px";
+  btn.style.top=Math.random()*50-25+"px";
+}
+
+// Page 2: lumalaki YES
+let size=16;
+function growYes(){
+  size+=6;
+  document.getElementById("yesGrow").style.fontSize=size+"px";
+}
+
+// Page 3: nawawala NO
+function hideNo(btn){
+  btn.style.display="none";
+}
+
+// Page 5: NO nagiging YES
+function changeNo(btn){
+  btn.innerText="Yes? 😳";
+  btn.className="yes";
+  btn.onclick=nextPage;
+}
+
+// Page 6: countdown
+let n=3;
+setInterval(()=>{
+  const c=document.getElementById("count");
+  if(c && n>1){
+    n--;
+    c.innerText=n+"...";
+  }else if(c){
+    c.innerText="Okay… 💫";
+  }
+},1000);
+
+// stars
+for(let i=0;i<70;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.style.width=s.style.height=Math.random()*2+"px";
+  s.style.top=Math.random()*innerHeight+"px";
+  s.style.left=Math.random()*innerWidth+"px";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+    </html>
+      
